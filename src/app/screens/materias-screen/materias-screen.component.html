@@ -1,0 +1,285 @@
+<div class="wrapper main-content-admin">
+  <div class="header-home-admin">
+  </div>
+  <div class="body-admin">
+    <!-- Datos iniciales de la vista de materias -->
+    <div class="row mt-5 mb-5">
+      <div class="col-12">
+        <span class="title-perfil">Bienvenido {{name_user}}</span>
+        <br>
+        <span class="title-perfil">{{ mostrarFormulario ? 'Registro de Materias' : 'Lista de Materias Registradas' }}</span>
+      </div>
+    </div>
+    <!-- Comienza el contenido de materias -->
+    <div class="container">
+
+      <!-- Botón para alternar entre formulario y lista - Solo para administrador -->
+      <div class="row mb-4" *ngIf="rol === 'administrador'">
+        <div class="col-12">
+          <button class="btn btn-primary" (click)="toggleVista()">
+            <i class="bi" [ngClass]="mostrarFormulario ? 'bi-list' : 'bi-plus-circle'"></i>
+            {{ mostrarFormulario ? 'Ver Lista de Materias' : 'Registrar Nueva Materia' }}
+          </button>
+        </div>
+      </div>
+
+      <!-- Formulario de registro - Solo para administrador -->
+      <div class="row" *ngIf="mostrarFormulario && rol === 'administrador'">
+        <div class="col-12">
+          <div class="card">
+            <div class="card-header bg-primary text-white">
+              <h4 class="mb-0">{{ modoEdicion ? 'Editar Materia' : 'Formulario de Registro de Materia' }}</h4>
+            </div>
+            <div class="card-body">
+              <form (ngSubmit)="registrarMateria()" #form="ngForm">
+                <div class="row">
+                  <!-- NRC -->
+                  <div class="col-md-6 mb-3">
+                    <label class="form-label">NRC <span class="text-danger">*</span></label>
+                    <input type="text" class="form-control" [(ngModel)]="materia.nrc" name="nrc" placeholder="5 o 6 dígitos numéricos" maxlength="6">
+                    <small class="form-text text-muted">Número de Registro de Curso (solo números, 5-6 dígitos)</small>
+                    <div *ngIf="errors.nrc" class="text-danger"><small>{{ errors.nrc }}</small></div>
+                  </div>
+
+                  <!-- Nombre de la materia -->
+                  <div class="col-md-6 mb-3">
+                    <label class="form-label">Nombre de la materia <span class="text-danger">*</span></label>
+                    <input type="text" class="form-control" [(ngModel)]="materia.nombre" name="nombre" placeholder="Ej: Sistemas Operativos II">
+                    <small class="form-text text-muted">Solo letras y espacios (sin números ni caracteres especiales)</small>
+                    <div *ngIf="errors.nombre" class="text-danger"><small>{{ errors.nombre }}</small></div>
+                  </div>
+
+                  <!-- Sección -->
+                  <div class="col-md-6 mb-3">
+                    <label class="form-label">Sección <span class="text-danger">*</span></label>
+                    <input type="text" class="form-control" [(ngModel)]="materia.seccion" name="seccion" placeholder="Ej: 001, 002" maxlength="3">
+                    <small class="form-text text-muted">Solo números (máximo 3 dígitos)</small>
+                    <div *ngIf="errors.seccion" class="text-danger"><small>{{ errors.seccion }}</small></div>
+                  </div>
+
+                  <!-- Créditos -->
+                  <div class="col-md-6 mb-3">
+                    <label class="form-label">Créditos <span class="text-danger">*</span></label>
+                    <input type="number" class="form-control" [(ngModel)]="materia.creditos" name="creditos" placeholder="Ej: 6, 8" min="1" maxlength="2">
+                    <small class="form-text text-muted">Número entero positivo (máximo 2 dígitos)</small>
+                    <div *ngIf="errors.creditos" class="text-danger"><small>{{ errors.creditos }}</small></div>
+                  </div>
+
+                  <!-- Días (checkboxes) -->
+                  <div class="col-12 mb-3">
+                    <label class="form-label d-block">Días de clase <span class="text-danger">*</span></label>
+                    <div class="form-check form-check-inline">
+                      <input class="form-check-input" type="checkbox" [(ngModel)]="materia.dias.lunes" name="lunes" id="lunes">
+                      <label class="form-check-label" for="lunes">Lunes</label>
+                    </div>
+                    <div class="form-check form-check-inline">
+                      <input class="form-check-input" type="checkbox" [(ngModel)]="materia.dias.martes" name="martes" id="martes">
+                      <label class="form-check-label" for="martes">Martes</label>
+                    </div>
+                    <div class="form-check form-check-inline">
+                      <input class="form-check-input" type="checkbox" [(ngModel)]="materia.dias.miercoles" name="miercoles" id="miercoles">
+                      <label class="form-check-label" for="miercoles">Miércoles</label>
+                    </div>
+                    <div class="form-check form-check-inline">
+                      <input class="form-check-input" type="checkbox" [(ngModel)]="materia.dias.jueves" name="jueves" id="jueves">
+                      <label class="form-check-label" for="jueves">Jueves</label>
+                    </div>
+                    <div class="form-check form-check-inline">
+                      <input class="form-check-input" type="checkbox" [(ngModel)]="materia.dias.viernes" name="viernes" id="viernes">
+                      <label class="form-check-label" for="viernes">Viernes</label>
+                    </div>
+                    <div *ngIf="errors.dias" class="text-danger d-block"><small>{{ errors.dias }}</small></div>
+                  </div>
+
+                  <!-- Horario -->
+                  <div class="col-md-6 mb-3">
+                    <label class="form-label">Hora de inicio <span class="text-danger">*</span></label>
+                    <input type="time" class="form-control" [(ngModel)]="materia.hora_inicio" name="hora_inicio">
+                    <div *ngIf="errors.hora_inicio" class="text-danger"><small>{{ errors.hora_inicio }}</small></div>
+                  </div>
+
+                  <div class="col-md-6 mb-3">
+                    <label class="form-label">Hora de fin <span class="text-danger">*</span></label>
+                    <input type="time" class="form-control" [(ngModel)]="materia.hora_fin" name="hora_fin">
+                    <div *ngIf="errors.hora_fin" class="text-danger"><small>{{ errors.hora_fin }}</small></div>
+                    <div *ngIf="errors.horario" class="text-danger"><small>{{ errors.horario }}</small></div>
+                  </div>
+
+                  <!-- Salón -->
+                  <div class="col-md-6 mb-3">
+                    <label class="form-label">Salón <span class="text-danger">*</span></label>
+                    <input type="text" class="form-control" [(ngModel)]="materia.salon" name="salon" placeholder="Ej: A101, Sala B" maxlength="15">
+                    <small class="form-text text-muted">Alfanumérico y espacios (máximo 15 caracteres)</small>
+                    <div *ngIf="errors.salon" class="text-danger"><small>{{ errors.salon }}</small></div>
+                  </div>
+
+                  <!-- Programa educativo -->
+                  <div class="col-md-6 mb-3">
+                    <label class="form-label">Programa educativo (Carrera) <span class="text-danger">*</span></label>
+                    <mat-form-field appearance="outline" class="w-100">
+                      <mat-label>Seleccione un programa</mat-label>
+                      <mat-select [(ngModel)]="materia.programa_educativo" name="programa_educativo">
+                        <mat-option *ngFor="let programa of programas_educativos" [value]="programa">
+                          {{ programa }}
+                        </mat-option>
+                      </mat-select>
+                    </mat-form-field>
+                    <div *ngIf="errors.programa_educativo" class="text-danger"><small>{{ errors.programa_educativo }}</small></div>
+                  </div>
+
+                  <!-- Profesor asignado -->
+                  <div class="col-12 mb-3">
+                    <label class="form-label">Profesor asignado <span class="text-danger">*</span></label>
+                    <mat-form-field appearance="outline" class="w-100">
+                      <mat-label>Seleccione un profesor</mat-label>
+                      <mat-select [(ngModel)]="materia.profesor_asignado" name="profesor_asignado">
+                        <mat-option *ngFor="let maestro of maestros" [value]="maestro.id">
+                          {{ maestro.user.first_name }} {{ maestro.user.last_name }}
+                        </mat-option>
+                      </mat-select>
+                    </mat-form-field>
+                    <div *ngIf="errors.profesor_asignado" class="text-danger"><small>{{ errors.profesor_asignado }}</small></div>
+                  </div>
+                </div>
+
+                <!-- Botones -->
+                <div class="d-flex justify-content-end gap-2">
+                  <button type="button" class="btn btn-secondary" (click)="limpiarFormulario()">
+                    <i class="bi bi-x-circle"></i> {{ modoEdicion ? 'Cancelar' : 'Limpiar' }}
+                  </button>
+                  <button type="submit" class="btn btn-success">
+                    <i class="bi" [ngClass]="modoEdicion ? 'bi-pencil-square' : 'bi-save'"></i>
+                    {{ modoEdicion ? 'Actualizar Materia' : 'Registrar Materia' }}
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Lista de materias -->
+      <div class="row" *ngIf="!mostrarFormulario">
+        <div class="col-12">
+          <div class="row mt-3 mb-5" style="text-align: center;">
+            <div class="col-12">
+              <div class="alert alert-primary" role="alert">
+                <span class="title-table">Lista de materias registradas</span>
+              </div>
+            </div>
+
+            <ng-container *ngIf="lista_materias.length > 0; else noData">
+              <div class="table-scroll-wrapper">
+                <div class="mat-elevation-z8">
+                  <!-- Filter -->
+                  <div>
+                    <mat-form-field>
+                      <mat-label>Buscar Materia</mat-label>
+                      <input matInput (keyup)="applyFilter($event)" placeholder="Ingresa NRC o nombre de la materia" class="input-search">
+                    </mat-form-field>
+                  </div>
+                  <!-- Table -->
+                  <table mat-table [dataSource]="dataSource" style="min-width: 1200px; width: 100%;" matSort>
+                    <!-- NRC -->
+                    <ng-container matColumnDef="nrc">
+                      <th mat-header-cell *matHeaderCellDef mat-sort-header> NRC </th>
+                      <td mat-cell *matCellDef="let element"> <strong>{{element.nrc}}</strong> </td>
+                    </ng-container>
+
+                    <!-- Nombre -->
+                    <ng-container matColumnDef="nombre">
+                      <th mat-header-cell *matHeaderCellDef mat-sort-header> Nombre </th>
+                      <td mat-cell *matCellDef="let element"> {{element.nombre}} </td>
+                    </ng-container>
+
+                    <!-- Sección -->
+                    <ng-container matColumnDef="seccion">
+                      <th mat-header-cell *matHeaderCellDef mat-sort-header> Sección </th>
+                      <td mat-cell *matCellDef="let element"> {{element.seccion}} </td>
+                    </ng-container>
+
+                    <!-- Profesor -->
+                    <ng-container matColumnDef="profesor">
+                      <th mat-header-cell *matHeaderCellDef> Profesor </th>
+                      <td mat-cell *matCellDef="let element"> {{element.profesor_nombre}} </td>
+                    </ng-container>
+
+                    <!-- Programa -->
+                    <ng-container matColumnDef="programa">
+                      <th mat-header-cell *matHeaderCellDef> Programa educativo </th>
+                      <td mat-cell *matCellDef="let element"> {{element.programa_educativo}} </td>
+                    </ng-container>
+
+                    <!-- Horario -->
+                    <ng-container matColumnDef="horario">
+                      <th mat-header-cell *matHeaderCellDef> Horario </th>
+                      <td mat-cell *matCellDef="let element"> {{element.hora_inicio}} - {{element.hora_fin}} </td>
+                    </ng-container>
+
+                    <!-- Días -->
+                    <ng-container matColumnDef="dias">
+                      <th mat-header-cell *matHeaderCellDef> Días </th>
+                      <td mat-cell *matCellDef="let element">
+                        <span *ngIf="element.dias_json.lunes" class="badge-dia">L</span>
+                        <span *ngIf="element.dias_json.martes" class="badge-dia">M</span>
+                        <span *ngIf="element.dias_json.miercoles" class="badge-dia">Mi</span>
+                        <span *ngIf="element.dias_json.jueves" class="badge-dia">J</span>
+                        <span *ngIf="element.dias_json.viernes" class="badge-dia">V</span>
+                      </td>
+                    </ng-container>
+
+                    <!-- Salón -->
+                    <ng-container matColumnDef="salon">
+                      <th mat-header-cell *matHeaderCellDef> Salón </th>
+                      <td mat-cell *matCellDef="let element"> {{element.salon}} </td>
+                    </ng-container>
+
+                    <!-- Créditos -->
+                    <ng-container matColumnDef="creditos">
+                      <th mat-header-cell *matHeaderCellDef mat-sort-header> Créditos </th>
+                      <td mat-cell *matCellDef="let element"> {{element.creditos}} </td>
+                    </ng-container>
+
+                    <!-- Editar - Solo para administrador -->
+                    <ng-container matColumnDef="editar">
+                      <th mat-header-cell *matHeaderCellDef> Actualizar </th>
+                      <td mat-cell *matCellDef="let element" class="td-editar">
+                        <i class="bi bi-pencil-square" (click)="goEditar(element.id)"></i>
+                      </td>
+                    </ng-container>
+
+                    <!-- Eliminar - Solo para administrador -->
+                    <ng-container matColumnDef="eliminar">
+                      <th mat-header-cell *matHeaderCellDef> Eliminar </th>
+                      <td mat-cell *matCellDef="let element" class="td-eliminar">
+                        <i class="bi bi-trash3-fill" (click)="delete(element.id)"></i>
+                      </td>
+                    </ng-container>
+
+                    <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+                    <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+                  </table>
+                </div>
+                <!-- Paginación -->
+                <mat-paginator [pageSizeOptions]="[5, 10, 20]" showFirstLastButtons
+                  aria-label="Select page of materias" style="min-width: 1200px; width: 100%;">
+                </mat-paginator>
+              </div>
+            </ng-container>
+
+            <ng-template #noData>
+              <div class="row">
+                <div class="col-12">
+                  <div class="alert alert-warning" role="alert">
+                    No hay materias registradas.
+                  </div>
+                </div>
+              </div>
+            </ng-template>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>

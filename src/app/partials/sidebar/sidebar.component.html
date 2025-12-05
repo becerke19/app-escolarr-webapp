@@ -1,0 +1,63 @@
+<p>sidebar works!</p>
+<mat-sidenav-container class="sidebar-container">
+  <mat-sidenav [opened]="!isMobileView || mobileOpen" [mode]="isMobileView ? 'over' : 'side'" class="sidebar"
+    (closedStart)="closeSidebar()" [disableClose]="!isMobileView">
+    <nav>
+      <ul class="sidebar-list">
+        <!-- Inicio - Available for admin and teachers only -->
+        <li *ngIf="canSeeHomeItem()" routerLink="/home" routerLinkActive="active" (click)="closeSidebar()">
+          <mat-icon>home</mat-icon>
+          <span>Inicio</span>
+        </li>
+        <li *ngIf="canSeeRegisterItem()" routerLink="/registro-usuarios" routerLinkActive="active"
+          (click)="closeSidebar()">
+          <mat-icon>person_add</mat-icon>
+          <span>Registro</span>
+        </li>
+
+        <!-- Admins - Only for administrators -->
+        <li *ngIf="canSeeAdminItems()" routerLink="/administrador" routerLinkActive="active" (click)="closeSidebar()">
+          <mat-icon>admin_panel_settings</mat-icon>
+          <span>Admins</span>
+        </li>
+
+        <!-- Maestros - Only for administrators -->
+        <li *ngIf="canSeeAdminItems()" routerLink="/maestros" routerLinkActive="active" (click)="closeSidebar()">
+          <mat-icon>people</mat-icon>
+          <span>Maestros</span>
+        </li>
+
+        <!-- Alumnos - Available for all users -->
+        <li *ngIf="canSeeStudentItems()" routerLink="/alumnos" routerLinkActive="active" (click)="closeSidebar()">
+          <mat-icon>school</mat-icon>
+          <span>Alumnos</span>
+        </li>
+
+        <!-- Gráficas - Available for all users -->
+        <li *ngIf="canSeeStudentItems()" routerLink="/graficas" routerLinkActive="active" (click)="closeSidebar()">
+          <mat-icon>bar_chart</mat-icon>
+          <span>Gráficas</span>
+        </li>
+
+        <!-- Registrar Materias - Only for administrators -->
+        <li *ngIf="isAdmin()" routerLink="/materias" routerLinkActive="active" (click)="closeSidebar()">
+          <mat-icon>book</mat-icon>
+          <span>Registrar Materias</span>
+        </li>
+
+        <!-- Lista de Materias - Available for all users -->
+        <li routerLink="/lista-materias" routerLinkActive="active" (click)="closeSidebar()">
+          <mat-icon>library_books</mat-icon>
+          <span>Lista de Materias</span>
+        </li>
+      </ul>
+      <button mat-flat-button color="warn" class="logout-btn" (click)="logout()">
+        <mat-icon>logout</mat-icon>
+        <span>Cerrar sesión</span>
+      </button>
+    </nav>
+  </mat-sidenav>
+  <mat-sidenav-content>
+    <!-- Main content goes here -->
+  </mat-sidenav-content>
+</mat-sidenav-container>

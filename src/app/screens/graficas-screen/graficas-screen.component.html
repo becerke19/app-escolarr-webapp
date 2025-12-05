@@ -1,0 +1,103 @@
+<div class="wrapper main-content-admin">
+  <div class="header-home-admin">
+  </div>
+  <div class="body-admin">
+    <!-- Contenedor principal con padding -->
+    <div class="graficas-wrapper">
+      <!-- Título -->
+      <div class="row mt-4 mb-4">
+        <div class="col-12">
+          <span class="title-perfil">Bienvenido {{name_user}}</span>
+          <br>
+          <span class="title-perfil">Gráficas de Usuarios Registrados</span>
+        </div>
+      </div>
+
+      <!-- Contenedor de gráficas -->
+      <div class="container-fluid px-3">
+        <!-- Tarjetas con totales -->
+        <div class="row mb-4">
+        <div class="col-md-3">
+          <div class="card text-center card-total-usuarios">
+            <div class="card-body">
+              <h5 class="card-title">Total Usuarios</h5>
+              <h2 class="display-4">{{totalUsuarios}}</h2>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-3">
+          <div class="card text-center card-administradores">
+            <div class="card-body">
+              <h5 class="card-title">Administradores</h5>
+              <h2 class="display-4">{{totalAdministradores}}</h2>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-3">
+          <div class="card text-center card-maestros">
+            <div class="card-body">
+              <h5 class="card-title">Maestros</h5>
+              <h2 class="display-4">{{totalMaestros}}</h2>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-3">
+          <div class="card text-center card-alumnos">
+            <div class="card-body">
+              <h5 class="card-title">Alumnos</h5>
+              <h2 class="display-4">{{totalAlumnos}}</h2>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Gráficas -->
+      <div class="row mb-4">
+        <!-- Histograma -->
+        <div class="col-lg-6 col-md-12 mb-4">
+          <div class="card">
+            <div class="card-header bg-light">
+              <h5 class="mb-0">Histograma de Usuarios Registrados</h5>
+            </div>
+            <div class="card-body">
+              <div class="chart-container">
+                <canvas id="chartHistograma"></canvas>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Gráfica de Barras -->
+        <div class="col-lg-6 col-md-12 mb-4">
+          <div class="card">
+            <div class="card-header bg-light">
+              <h5 class="mb-0">Gráfica de Barras de Usuarios</h5>
+            </div>
+            <div class="card-body">
+              <div class="chart-container">
+                <canvas id="chartBarras"></canvas>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Gráfica Dona -->
+      <div class="row mb-4">
+        <div class="col-12 mb-4">
+          <div class="card">
+            <div class="card-header bg-light">
+              <h5 class="mb-0">Distribución de Usuarios</h5>
+            </div>
+            <div class="card-body">
+              <div class="chart-container-dona">
+                <canvas id="chartDona"></canvas>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    </div>
+  </div>
+</div>

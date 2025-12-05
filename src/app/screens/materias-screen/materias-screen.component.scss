@@ -1,0 +1,181 @@
+/* Compensa el sidebar en desktop */
+.main-content-admin {
+  margin-left: 220px;
+  transition: margin-left 0.3s;
+}
+
+@media (max-width: 991px) {
+  .main-content-admin {
+    margin-left: 0;
+  }
+}
+
+.wrapper {
+  height: auto;
+}
+
+.header-home-admin {
+  display: flex;
+  flex-direction: row;
+  justify-content: flex-start;
+  align-items: center;
+  width: 100%;
+}
+
+.body-admin {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+  width: 100%;
+}
+
+.container {
+  max-width: 90vw;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.title-perfil {
+  font-size: 2rem;
+  font-weight: bold;
+  color: #333;
+}
+
+.card {
+  border: none;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  margin-bottom: 2rem;
+}
+
+.card-header {
+  border-bottom: none;
+  padding: 1.25rem;
+
+  h4 {
+    font-size: 1.25rem;
+    font-weight: 600;
+  }
+}
+
+.form-label {
+  font-weight: 500;
+  color: #495057;
+  margin-bottom: 0.5rem;
+}
+
+.gap-2 {
+  gap: 0.5rem;
+}
+
+.w-100 {
+  width: 100%;
+}
+
+::ng-deep .mat-form-field {
+  width: 100%;
+}
+
+::ng-deep .mat-form-field-wrapper {
+  padding-bottom: 0;
+}
+
+// Estilos de la tabla (copiados de maestros)
+.table-scroll-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  min-height: 1px;
+  margin: 0 auto;
+  background: var(--table-bg, #fff);
+  border-radius: 12px;
+  box-shadow: 0 4px 24px 0 rgba(0,0,0,0.07);
+  display: flex;
+  flex-direction: column;
+}
+
+table {
+  min-width: 1200px;
+  width: 100%;
+  padding-bottom: 1.5rem;
+}
+
+::ng-deep .mat-mdc-table{
+  table-layout: fixed!important;
+}
+
+.mat-mdc-header-cell {
+  border-bottom-color: var(--table-header-border, #231F20);
+  font-family: Nexa-Bold!important;
+  font-size: 18px;
+  text-align: left;
+  letter-spacing: 0px;
+  opacity: 1;
+  color: var(--text-main, #fff)!important;
+}
+
+.mat-mdc-cell {
+  text-align: left;
+  font-family: Nexa!important;
+  font-size: 15px!important;
+  letter-spacing: 0px!important;
+  color: var(--text-main, #fff)!important;
+  opacity: 1!important;
+}
+
+.title-table{
+  margin-left: 3rem;
+  font-size: 28px;
+  text-align: left;
+  font-family: Nexa-Bold;
+  letter-spacing: 0px;
+  text-transform: capitalize;
+  opacity: 1;
+}
+
+.alert-warning{
+  font-family: Nexa;
+  font-size: 16px;
+  color: #231F20;
+  text-align: center;
+  background: #FFF3CD;
+  border-radius: 12px;
+  box-shadow: 0 4px 24px 0 rgba(0,0,0,0.07);
+  width: 100%;
+  padding: 1rem 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.badge-dia {
+  display: inline-block;
+  padding: 2px 6px;
+  margin: 0 2px;
+  background-color: #0092B8;
+  color: white;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+/* Acciones - Botones de editar y eliminar */
+.td-editar {
+  color: #0092B8 !important;
+  cursor: pointer !important;
+  font-size: 20px !important;
+  text-align: center;
+}
+.td-editar:hover {
+  color: #006179 !important;
+  font-size: 25px !important;
+  text-align: center;
+}
+.td-eliminar {
+  color: #E84150 !important;
+  cursor: pointer !important;
+  font-size: 20px !important;
+  text-align: center;
+}
+.td-eliminar:hover {
+  color: #ce1626 !important;
+  font-size: 25px !important;
+  text-align: center;
+}

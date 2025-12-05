@@ -1,0 +1,202 @@
+/* Compensa el sidebar en desktop */
+.main-content-admin {
+  margin-left: 220px;
+  transition: margin-left 0.3s;
+}
+
+@media (max-width: 991px) {
+  .main-content-admin {
+    margin-left: 0;
+  }
+}
+
+.wrapper {
+  height: auto;
+}
+
+.graficas-wrapper {
+  padding: 20px;
+  overflow-x: hidden;
+  max-width: 100%;
+}
+
+.chart-container {
+  position: relative;
+  height: 450px;
+  width: 100%;
+  padding: 20px;
+  overflow: hidden;
+}
+
+.chart-container canvas {
+  max-width: 100% !important;
+  height: auto !important;
+}
+
+.chart-container-dona {
+  position: relative;
+  height: 500px;
+  width: 100%;
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 20px;
+  overflow: hidden;
+}
+
+.chart-container-dona canvas {
+  max-width: 100% !important;
+  height: auto !important;
+}
+
+.card {
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  margin-bottom: 20px;
+  border: 1px solid #e0e0e0;
+  overflow: hidden;
+}
+
+.card-body {
+  padding: 1.5rem;
+  overflow: hidden;
+}
+
+.card-header {
+  border-bottom: 2px solid #e0e0e0;
+  padding: 1rem 1.5rem;
+}
+
+// Tarjetas de estadísticas con colores mejorados
+.card-total-usuarios {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border: none;
+
+  .card-title {
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+    color: #ffffff !important;
+  }
+
+  .display-4 {
+    font-size: 3rem;
+    font-weight: bold;
+    color: #ffffff !important;
+    text-shadow: 3px 3px 6px rgba(0,0,0,0.3);
+  }
+}
+
+.card-administradores {
+  background: linear-gradient(135deg, #00d2ff 0%, #3a7bd5 100%);
+  border: none;
+
+  .card-title {
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+    color: #ffffff !important;
+  }
+
+  .display-4 {
+    font-size: 3rem;
+    font-weight: bold;
+    color: #ffffff !important;
+    text-shadow: 3px 3px 6px rgba(0,0,0,0.3);
+  }
+}
+
+.card-maestros {
+  background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+  border: none;
+
+  .card-title {
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+    color: #ffffff !important;
+  }
+
+  .display-4 {
+    font-size: 3rem;
+    font-weight: bold;
+    color: #ffffff !important;
+    text-shadow: 3px 3px 6px rgba(0,0,0,0.3);
+  }
+}
+
+.card-alumnos {
+  background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+  border: none;
+
+  .card-title {
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+    color: #ffffff !important;
+  }
+
+  .display-4 {
+    font-size: 3rem;
+    font-weight: bold;
+    color: #ffffff !important;
+    text-shadow: 3px 3px 6px rgba(0,0,0,0.3);
+  }
+}
+
+.title-perfil {
+  font-size: 24px;
+  font-weight: bold;
+  color: #333;
+}
+
+.display-4 {
+  font-weight: bold;
+}
+
+.container-fluid {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+.row {
+  margin-left: -10px;
+  margin-right: -10px;
+}
+
+.col-md-3, .col-lg-6, .col-md-12, .col-12 {
+  padding-left: 10px;
+  padding-right: 10px;
+}
+
+@media (max-width: 768px) {
+  .chart-container {
+    height: 350px;
+    padding: 10px;
+  }
+
+  .chart-container-dona {
+    height: 400px;
+    padding: 10px;
+  }
+
+  .graficas-wrapper {
+    padding: 10px;
+  }
+
+  .card-body {
+    padding: 1rem;
+  }
+}
+
+@media (max-width: 576px) {
+  .chart-container {
+    height: 300px;
+  }
+
+  .chart-container-dona {
+    height: 350px;
+  }
+
+  .title-perfil {
+    font-size: 18px;
+  }
+}
